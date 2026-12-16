@@ -328,7 +328,7 @@ export function BrandEditor({
                                     className="font-mono text-xs leading-5 tracking-normal tabular-nums whitespace-nowrap"
                                     style={{ color: "#FFFFFF" }}
                                   >
-                                    {whiteRatio !== undefined ? `${whiteRatio.toFixed(2)}:1` : "—"}
+                                    {whiteRatio !== undefined ? whiteRatio.toFixed(2) : "—"}
                                   </span>
                                 </div>
 
@@ -359,7 +359,7 @@ export function BrandEditor({
                                     className="font-mono text-xs leading-5 tracking-normal tabular-nums whitespace-nowrap"
                                     style={{ color: "#000000" }}
                                   >
-                                    {blackRatio !== undefined ? `${blackRatio.toFixed(2)}:1` : "—"}
+                                    {blackRatio !== undefined ? blackRatio.toFixed(2) : "—"}
                                   </span>
                                 </div>
                               </div>
