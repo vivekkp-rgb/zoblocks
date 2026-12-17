@@ -7,6 +7,13 @@ deploys were run manually with `vercel --prod`, and the working copy happened to
 be on a feature branch nine commits behind `main` — so the command succeeded,
 reported success, and published the wrong code. CI has no checkout to get wrong.
 
+## Website version
+
+Update the `version` field in `apps/docs/package.json` by hand in a PR to `dev`
+when you want to increment the website version. The docs header and footer
+read that field. The new version reaches production when the change is merged
+to `main` and the docs deploy runs. npm packages use their own Changesets flow.
+
 ## What runs when
 
 | Trigger              | Workflow         | Effect                                            |

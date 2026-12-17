@@ -18,19 +18,7 @@ export default {
     "type-enum": [
       2,
       "always",
-      [
-        "feat",
-        "fix",
-        "docs",
-        "test",
-        "refactor",
-        "perf",
-        "build",
-        "ci",
-        "chore",
-        "revert",
-        "style",
-      ],
+      ["feat", "fix", "docs", "test", "refactor", "perf", "build", "ci", "chore", "revert"],
     ],
   },
 };

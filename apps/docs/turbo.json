@@ -1,9 +1,0 @@
-{
-  "extends": ["//"],
-  "tasks": {
-    "build": {
-      "cache": false,
-      "passThroughEnv": ["WEBSITE_BUILD_SHA", "GITHUB_SHA", "VERCEL_ENV", "VERCEL_GIT_COMMIT_SHA"]
-    }
-  }
-}
