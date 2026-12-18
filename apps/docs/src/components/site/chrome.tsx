@@ -10,7 +10,7 @@ import { SiteMenu } from "@/components/site/site-menu";
 import { ZOWORK_HREF } from "@/lib/zowork";
 import { NAV, isNavActive } from "@/lib/nav";
 import { ThemeToggle } from "@/components/site/theme-toggle";
-import { SITE_VERSION } from "@/lib/site-version";
+import { version as SITE_VERSION } from "../../../package.json";
 import { cn } from "@/lib/utils";
 
 export function ZoBlocksMark({ className = "h-4 w-7" }: { className?: string }) {
