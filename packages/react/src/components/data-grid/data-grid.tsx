@@ -570,7 +570,9 @@ export interface DataGridProps<Row> {
    * their state and behavior. The grid provides their placement and styling.
    */
   toolbar?: React.ReactNode;
+  /** The active criteria, as the host phrases them. Shown above the rows; never parsed or applied. */
   criteria?: React.ReactNode;
+  /** The host's filter editor, placed below the criteria. Its state and the query it builds stay with the host. */
   filterPanel?: React.ReactNode;
   /** Saved views rendered by the built-in grid toolbar. */
   savedViews?: DataGridSavedViewsConfig;

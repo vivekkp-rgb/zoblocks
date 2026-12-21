@@ -270,6 +270,42 @@ export const HostFramed: Story = {
   },
 };
 
+export const LayoutSlots: Story = {
+  name: "Toolbar, criteria and filter panel",
+  parameters: { state: "Toolbar, criteria and filter panel" },
+  args: {
+    toolbar: <button type="button">Add filter</button>,
+    criteria: <p>Active: PHQ-9 ≥ 10 · screened within 14 days</p>,
+    filterPanel: (
+      <section aria-label="Filter editor">
+        <label>
+          PHQ-9 at least <input type="number" defaultValue={10} />
+        </label>
+      </section>
+    ),
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const grid = canvas.getByRole("grid");
+
+    // Each slot lands in its own place, and every one of them above the rows:
+    // a filter editor below the data is one a reader scrolls past.
+    const placed = [
+      [".zb-grid__toolbar", canvas.getByRole("button", { name: "Add filter" })],
+      [".zb-grid__criteria", canvas.getByText("Active: PHQ-9 ≥ 10 · screened within 14 days")],
+      [".zb-grid__filter-panel", canvas.getByRole("region", { name: "Filter editor" })],
+    ] as const;
+    for (const [slot, content] of placed) {
+      expect(content.closest(slot)).not.toBeNull();
+      expect(content.compareDocumentPosition(grid) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
+
+    // Presentation only. The criteria say "≥ 10" and the grid still draws
+    // every row it was given — composing the predicate is the host's job.
+    for (const row of CASELOAD) expect(canvas.getAllByText(row.name).length).toBeGreaterThan(0);
+  },
+};
+
 export const Empty: Story = {
   name: "The predicate matched nobody",
   parameters: { state: "The predicate matched nobody" },

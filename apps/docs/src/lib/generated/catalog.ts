@@ -6224,7 +6224,7 @@ export const CATALOG: ComponentDoc[] = [
       {
         "name": "criteria",
         "type": "React.ReactNode",
-        "description": "",
+        "description": "The active criteria, as the host phrases them. Shown above the rows; never parsed or applied.",
         "required": false
       },
       {
@@ -6269,7 +6269,7 @@ export const CATALOG: ComponentDoc[] = [
       {
         "name": "filterPanel",
         "type": "React.ReactNode",
-        "description": "",
+        "description": "The host's filter editor, placed below the criteria. Its state and the query it builds stay with the host.",
         "required": false
       },
       {
@@ -6533,7 +6533,7 @@ export const CATALOG: ComponentDoc[] = [
           {
             "name": "criteria",
             "type": "React.ReactNode",
-            "description": "",
+            "description": "The active criteria, as the host phrases them. Shown above the rows; never parsed or applied.",
             "required": false
           },
           {
@@ -6578,7 +6578,7 @@ export const CATALOG: ComponentDoc[] = [
           {
             "name": "filterPanel",
             "type": "React.ReactNode",
-            "description": "",
+            "description": "The host's filter editor, placed below the criteria. Its state and the query it builds stay with the host.",
             "required": false
           },
           {
