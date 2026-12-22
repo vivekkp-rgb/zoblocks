@@ -5606,9 +5606,7 @@ export function DataGrid<Row>({
                     role="menuitem"
                     className="zb-menu__item"
                     onClick={() => {
-                      if (!menuColumn || !menuColumn.hideable || visibleColumns.length <= 1) {
-                        return;
-                      }
+                      if (!menuColumn) return;
 
                       if (cursorKey.column === menuColumn.key) {
                         wantsFocus.current = true;
@@ -6103,11 +6101,11 @@ function useGridToolbarTooltip(blocked: boolean, moreViewsOpen: boolean) {
 
     const trigger = target.closest<HTMLElement>("[data-grid-tooltip]");
 
-    if (!trigger || !container.contains(trigger)) {
-      return null;
-    }
-
-    if (trigger.closest("[data-zb-grid]") !== container.closest("[data-zb-grid]")) {
+    if (
+      !trigger ||
+      !container.contains(trigger) ||
+      trigger.closest("[data-zb-grid]") !== container.closest("[data-zb-grid]")
+    ) {
       return null;
     }
 
