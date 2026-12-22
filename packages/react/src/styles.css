@@ -6886,7 +6886,7 @@ button.zb-prov:focus-visible,
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--zb-text-secondary, #94a3b8);
+  color: var(--zb-text-muted, #94a3b8);
 }
 
 /* ---- tiers ------------------------------------------------------ */
@@ -10380,7 +10380,7 @@ button.zb-prov:focus-visible,
   inline-size: 4px;
   block-size: 4px;
   border-radius: 50%;
-  background: var(--zb-datetime-event-marker, #2563eb);
+  background: var(--zb-accent);
   pointer-events: none;
 }
 
@@ -10542,6 +10542,12 @@ button.zb-prov:focus-visible,
 }
 
 /* Information tooltip for recommended dates and scheduled events. */
+:root {
+  --zb-datetime-tooltip-border: #334155;
+  --zb-datetime-tooltip-bg: #0f172a;
+  --zb-datetime-tooltip-fg: #f8fafc;
+}
+
 .zb-dt-cal__day-tooltip {
   position: absolute;
   inset-block-start: calc(100% + 0.5rem);

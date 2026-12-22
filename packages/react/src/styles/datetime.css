@@ -640,7 +640,7 @@
   inline-size: 4px;
   block-size: 4px;
   border-radius: 50%;
-  background: var(--zb-datetime-event-marker, #2563eb);
+  background: var(--zb-accent);
   pointer-events: none;
 }
 
@@ -802,6 +802,12 @@
 }
 
 /* Information tooltip for recommended dates and scheduled events. */
+:root {
+  --zb-datetime-tooltip-border: #334155;
+  --zb-datetime-tooltip-bg: #0f172a;
+  --zb-datetime-tooltip-fg: #f8fafc;
+}
+
 .zb-dt-cal__day-tooltip {
   position: absolute;
   inset-block-start: calc(100% + 0.5rem);
