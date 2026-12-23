@@ -257,6 +257,15 @@ export function BrandEditor({
                     const whiteRatio = contrastBetween("#FFFFFF", value);
                     const blackRatio = contrastBetween("#000000", value);
 
+                    // Judged against the swatch as painted, so it stays readable under
+                    // simulated vision. One of the two always clears 4.5:1.
+                    const swatch = show(value);
+                    const ink =
+                      (contrastBetween("#FFFFFF", swatch) ?? 0) >=
+                      (contrastBetween("#000000", swatch) ?? 0)
+                        ? "#FFFFFF"
+                        : "#000000";
+
                     return (
                       <tr key={step} className="border-b border-rule last:border-b-0">
                         {/* Step */}
@@ -285,13 +294,14 @@ export function BrandEditor({
                         <td className="px-4 py-3">
                           <div
                             className="mr-1 rounded-md p-3"
-                            style={{ backgroundColor: show(value) }}
+                            style={{ backgroundColor: swatch, color: ink }}
                           >
                             <div className="grid grid-cols-[1rem_minmax(0,1fr)] items-center gap-x-3">
                               {/* Brand colour marker */}
                               <div className="flex items-center justify-center">
                                 {step === ANCHOR_STEP && (
                                   <span
+                                    role="img"
                                     aria-label="Original brand colour"
                                     title="Original brand colour"
                                     className="size-4 rounded-[2px] border-2 border-white ring-1 ring-black/20"
@@ -299,16 +309,26 @@ export function BrandEditor({
                                 )}
                               </div>
 
-                              {/* White and black text information */}
+                              {/*
+                               * How white and black text would each fare on this shade. Both rows
+                               * use the readable ink: printing a failing pair in its own colours
+                               * would hide the number that says it fails.
+                               */}
                               <div className="space-y-2">
-                                {/* White text row */}
-                                <div className="flex items-center justify-end gap-x-6">
+                                {(
+                                  [
+                                    ["White", whiteRatio],
+                                    ["Black", blackRatio],
+                                  ] as const
+                                ).map(([label, ratio]) => (
                                   <div
-                                    className="flex items-center gap-x-3"
-                                    style={{ color: "#FFFFFF" }}
+                                    key={label}
+                                    className="flex flex-wrap items-center justify-end gap-x-3"
                                   >
+                                    <span className="mr-auto text-xs">{label}</span>
+
                                     {(["small", "large"] as const).map((size) => {
-                                      const rating = getContrastRating(whiteRatio, size);
+                                      const rating = getContrastRating(ratio, size);
 
                                       return rating ? (
                                         <span
@@ -322,46 +342,12 @@ export function BrandEditor({
                                         </span>
                                       ) : null;
                                     })}
+
+                                    <span className="font-mono text-xs leading-5 md:ml-3 tracking-normal tabular-nums whitespace-nowrap">
+                                      {ratio !== undefined ? ratio.toFixed(2) : "—"}
+                                    </span>
                                   </div>
-
-                                  <span
-                                    className="font-mono text-xs leading-5 tracking-normal tabular-nums whitespace-nowrap"
-                                    style={{ color: "#FFFFFF" }}
-                                  >
-                                    {whiteRatio !== undefined ? whiteRatio.toFixed(2) : "—"}
-                                  </span>
-                                </div>
-
-                                {/* Black text row */}
-                                <div className="flex items-center justify-end gap-x-6">
-                                  <div
-                                    className="flex items-center gap-x-3"
-                                    style={{ color: "#000000" }}
-                                  >
-                                    {(["small", "large"] as const).map((size) => {
-                                      const rating = getContrastRating(blackRatio, size);
-
-                                      return rating ? (
-                                        <span
-                                          key={size}
-                                          className={cn(
-                                            "font-semibold",
-                                            size === "small" ? "text-[0.625rem]" : "text-xs",
-                                          )}
-                                        >
-                                          {rating}
-                                        </span>
-                                      ) : null;
-                                    })}
-                                  </div>
-
-                                  <span
-                                    className="font-mono text-xs leading-5 tracking-normal tabular-nums whitespace-nowrap"
-                                    style={{ color: "#000000" }}
-                                  >
-                                    {blackRatio !== undefined ? blackRatio.toFixed(2) : "—"}
-                                  </span>
-                                </div>
+                                ))}
                               </div>
                             </div>
                           </div>
