@@ -16,7 +16,7 @@
  * See content/decisions/0012-token-surface-is-a-contract.md.
  */
 
-import { z } from "zod";
+import * as z from "zod";
 import { BRAND_ASSET_ROLES, type BrandAssetRole } from "./assets";
 import { REPLACEABLE_SLOTS } from "./icons";
 import { CLINICAL_SEMANTIC, NOT_BRIDGEABLE } from "@zoblocks/tokens/surface";
