@@ -344,8 +344,8 @@
 
 .zb-dt-recommendations-demo__view[data-active="true"],
 .zb-dt-recommendations-demo__today[data-active="true"] {
-  background: var(--zb-field-border-focus, #2563eb);
-  color: white;
+  background: var(--zb-accent);
+  color: var(--zb-text-on-accent);
   min-width: 0;
   padding-inline: 12px;
 }
